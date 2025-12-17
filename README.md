@@ -75,6 +75,119 @@ Exemple conceptual:
 
 ## 🧩 PART 2 — ESTRUCTURA DEL PROJECTE
 
+## 📂 Estructura del projecte
+
+El projecte segueix l’estructura estàndard d’una aplicació Android creada amb **Android Studio**, organitzada per facilitar la separació entre lògica, interfície i navegació.
+
+```
+app/
+├── manifests/
+│   └── AndroidManifest.xml
+│
+├── kotlin-java/
+│   └── com.example.fragmentsonboarding/
+│       ├── MainActivity.kt
+│       ├── Onboarding1Fragment.kt
+│       ├── Onboarding2Fragment.kt
+│       ├── Onboarding3Fragment.kt
+│       ├── HomeFragment.kt
+│       └── BlankFragment.kt
+│
+├── res/
+│   ├── anim/
+│   │   ├── slide_in_left.xml
+│   │   ├── slide_in_right.xml
+│   │   ├── slide_out_left.xml
+│   │   └── slide_out_right.xml
+│   │
+│   ├── layout/
+│   │   ├── activity_main.xml
+│   │   ├── fragment_onboarding1.xml
+│   │   ├── fragment_onboarding2.xml
+│   │   ├── fragment_onboarding3.xml
+│   │   └── fragment_home.xml
+│   │
+│   ├── navigation/
+│   │   └── nav_graph.xml
+│   │
+│   ├── drawable/
+│   │   ├── onboarding1.xml
+│   │   ├── onboarding2.xml
+│   │   └── onboarding3.xml
+│   │
+│   ├── values/
+│   │   ├── colors.xml
+│   │   ├── strings.xml
+│   │   └── themes.xml
+│   │
+│   └── xml/
+│       ├── backup_rules.xml
+│       └── data_extraction_rules.xml
+│
+└── Gradle Scripts/
+```
+
+---
+
+## 🧩 Explicació dels elements principals
+
+### 🔹 `MainActivity.kt`
+
+Activity contenidora de l’aplicació.
+Conté el **NavHostFragment**, que actua com a contenidor dinàmic dels fragments.
+
+---
+
+### 🔹 Fragments (`Onboarding*Fragment`, `HomeFragment`)
+
+Cada fragment representa **una pantalla**:
+
+* Pantalles d’onboarding
+* Pantalla final (Home)
+
+La navegació entre fragments **no es fa amb Intents**, sinó amb el **NavController**.
+
+---
+
+### 🔹 `nav_graph.xml`
+
+Fitxer clau del projecte.
+Defineix:
+
+* El fragment inicial
+* Tots els fragments
+* Les accions de navegació entre ells
+
+És el **mapa de navegació** de l’aplicació.
+
+---
+
+### 🔹 `res/anim`
+
+Animacions utilitzades en els canvis de fragment per millorar l’experiència d’usuari.
+
+---
+
+### 🔹 `res/layout`
+
+Disseny visual de cada pantalla (XML).
+Cada fragment té el seu layout associat.
+
+---
+
+### 🔹 `res/drawable`
+
+Recursos gràfics utilitzats a les pantalles d’onboarding.
+
+---
+
+## 📌 Idea clau
+
+📍 **L’Activity conté → el NavHost → que mostra Fragments → governats pel navGraph**
+
+---
+
+
 ### 📂 Fragments
 
 * `Onboarding1Fragment`
